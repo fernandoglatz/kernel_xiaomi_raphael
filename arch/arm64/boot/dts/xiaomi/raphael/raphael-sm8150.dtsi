@@ -898,3 +898,22 @@ And public attribution of xiaomi platforms(like F1 and so and)
 		qcom,firmware-name = "slpi_rp";
 	};
 };
+
+/*
+ * GPU overclock: 675 MHz instead of 585 MHz.
+ *
+ * The SM8150 v2 tables only differ in the extra 675 MHz level, and raphael is
+ * fused as speed bin 0 (585 MHz). Swap the bin numbers so that it picks the
+ * 675 MHz table. Done here because the tables are shared with vayu.
+ */
+&msm_gpu {
+	qcom,gpu-pwrlevel-bins {
+		qcom,gpu-pwrlevels-0 {
+			qcom,speed-bin = <1>;
+		};
+
+		qcom,gpu-pwrlevels-1 {
+			qcom,speed-bin = <0>;
+		};
+	};
+};
